@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+body{
+margin:0;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:#ffe6f0;
+font-family:Arial;
+}
+
+.card{
+background:white;
+padding:25px;
+border-radius:20px;
+text-align:center;
+width:320px;
+}
+
+.anime{
+width:140px;
+animation: float 2s infinite;
+}
+
+@keyframes float{
+0%{transform:translateY(0)}
+50%{transform:translateY(-15px)}
+100%{transform:translateY(0)}
+}
+
+button{
+padding:10px 20px;
+border:none;
+border-radius:20px;
+font-size:16px;
+margin:10px;
+}
+
+#yes{background:#ff4d88;color:white;}
+#no{background:#ddd;position:absolute;}
+
+</style>
+</head>
+
+<body>
+
+<div class="card" id="card">
+
+<img src="love.gif" class="anime">
+
+<h3>Poojitha, will you be my Valentine? ❤️</h3>
+
+<button id="yes">Yes 💖</button>
+<button id="no">No 💔</button>
+
+</div>
+
+<script>
+// No ခလုတ်ကို ရွေးထုတ်ခြင်း
+const no = document.getElementById("no");
+
+// No ခလုတ်ကို ဖုန်းမှာ ထိလိုက်တာနဲ့ ရွေ့သွားစေမယ့် Function
+function move() {
+    // ဖုန်း Screen အကျယ်နဲ့ အမြင့်ကို တွက်ချက်ခြင်း
+    const x = Math.random() * (window.innerWidth - no.offsetWidth);
+    const y = Math.random() * (window.innerHeight - no.offsetHeight);
+    
+    no.style.position = "absolute";
+    no.style.left = x + "px";
+    no.style.top = y + "px";
+}
+
+// ဖုန်းအတွက် touchstart (လက်နဲ့ထိတာ) ကို အသုံးပြုပါမယ်
+no.addEventListener("touchstart", (e) => {
+    e.preventDefault(); // Default အလုပ်လုပ်တာကို တားဆီးရန်
+    move();
+});
+
+// Yes ခလုတ်ကို နှိပ်တဲ့အခါ Telegram စာပို့ရန်
+document.getElementById("yes").onclick = () => {
+    const token = '8387956975:AAFwjGwKsDAhFusptC4h2kMKf3EfJa84N_I'; 
+    const chatId = '7697378425';
+    const message = 'Success! သူ Yes ကို နှိပ်လိုက်ပြီနော်! ❤️';
+
+    const url = `https://api.telegram.org/bot${token}/sendMessage?chat_id=${chatId}&text=${encodeURIComponent(message)}`;
+
+    // Telegram ဆီသို့ အချက်အလက်ပို့ခြင်း
+    fetch(url)
+    .then(() => {
+        // စာပို့ပြီးရင် Website မှာ စာသားပြောင်းပေးပါမယ်
+        document.getElementById("card").innerHTML = "<h1>Yay 💖🎉</h1>";
+    })
+    .catch(err => console.error("Error:", err));
+};
+</script>
+
+
+</body>
+</html>
